@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  AlertCircle,
   ArrowDown,
   ArrowRight,
   Bell,
@@ -19,12 +20,14 @@ import {
 import { CLUB_INFO, HERO_STATS, HOME_FEATURES, SOCIAL_LINKS, type PillarFeature } from '../data/club';
 import { EVENTS, type ClubEvent } from '../data/events';
 import { BATCH_2027_MENTORS, FACULTIES, FOUNDERS } from '../data/team';
+import { useCopyToClipboard } from '../hooks/useCopyToClipboard';
 import { WaveCanvas } from '../components/WaveCanvas';
 import { InteractiveTerminal } from '../components/InteractiveTerminal';
 import { EventCard } from '../components/EventCard';
 import { EventDialog } from '../components/EventDialog';
 import { ContactForm } from '../components/ContactForm';
 import { NewsletterDialog } from '../components/NewsletterDialog';
+import { MemberTile } from '../components/MemberTile';
 
 function FeatureIcon({ icon }: { icon: PillarFeature['icon'] }) {
   if (icon === 'shield') return <Shield size={19} aria-hidden="true" />;
@@ -38,17 +41,22 @@ function FeatureIcon({ icon }: { icon: PillarFeature['icon'] }) {
 export function HomePage() {
   const [selectedEvent, setSelectedEvent] = useState<ClubEvent | null>(null);
   const [newsletterOpen, setNewsletterOpen] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const { status: copyStatus, copy } = useCopyToClipboard();
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(CLUB_INFO.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 1800);
-    } catch {
-      // clipboard unsupported
-    }
-  };
+  const closeEventDialog = useCallback(() => setSelectedEvent(null), []);
+  const closeNewsletterDialog = useCallback(() => setNewsletterOpen(false), []);
+
+  const [clubPrimary, ...clubRest] = CLUB_INFO.name.trim().split(/\s+/);
+  const clubAccent = clubRest.join(' ');
+  const upcomingEventTitle =
+    EVENTS.find((ev) => ev.status === 'upcoming')?.title ?? 'CYBERVERSE';
+
+  const copyLabel =
+    copyStatus === 'copied'
+      ? 'Copied'
+      : copyStatus === 'failed'
+        ? 'Copy failed'
+        : 'Copy Email';
 
   return (
     <>
@@ -68,8 +76,13 @@ export function HomePage() {
 
               <div className="hero-title-wrap">
                 <h1 className="hero-title">
-                  {CLUB_INFO.name.split(' ')[0]}{' '}
-                  <span className="hero-title-accent">{CLUB_INFO.name.split(' ')[1]}</span>
+                  {clubPrimary}
+                  {clubAccent ? (
+                    <>
+                      {' '}
+                      <span className="hero-title-accent">{clubAccent}</span>
+                    </>
+                  ) : null}
                 </h1>
               </div>
 
@@ -195,7 +208,7 @@ export function HomePage() {
                 Want to stay updated with all our events?
               </h3>
               <p className="pillar-desc">
-                Get alerts on CYBERVERSE 2K27 announcements, bootcamps, and club recruitment.
+                Get alerts on {upcomingEventTitle} announcements, bootcamps, and club recruitment.
               </p>
             </div>
             <button
@@ -235,13 +248,7 @@ export function HomePage() {
               </span>
               <div className="grid-2">
                 {FOUNDERS.map((m) => (
-                  <div key={m.name} className="member-tile">
-                    <div>
-                      <div className="member-tile-name">{m.name}</div>
-                      <div className="member-tile-role">{m.role}</div>
-                    </div>
-                    <span className="member-tile-dept">{m.department}</span>
-                  </div>
+                  <MemberTile key={m.name} member={m} showRole />
                 ))}
               </div>
             </div>
@@ -252,13 +259,7 @@ export function HomePage() {
               </span>
               <div className="grid-3">
                 {FACULTIES.map((m) => (
-                  <div key={m.name} className="member-tile">
-                    <div>
-                      <div className="member-tile-name">{m.name}</div>
-                      <div className="member-tile-role">{m.role}</div>
-                    </div>
-                    <span className="member-tile-dept">{m.department}</span>
-                  </div>
+                  <MemberTile key={m.name} member={m} showRole />
                 ))}
               </div>
             </div>
@@ -269,10 +270,7 @@ export function HomePage() {
               </span>
               <div className="roster-grid">
                 {BATCH_2027_MENTORS.map((m) => (
-                  <div key={m.name} className="member-tile">
-                    <div className="member-tile-name">{m.name}</div>
-                    <span className="member-tile-dept">{m.department}</span>
-                  </div>
+                  <MemberTile key={m.name} member={m} />
                 ))}
               </div>
             </div>
@@ -346,10 +344,27 @@ export function HomePage() {
                 </span>
                 <strong className="mono">{CLUB_INFO.email}</strong>
                 <div className="channel-actions">
-                  <button type="button" className="btn btn-ghost btn-sm" onClick={handleCopyEmail}>
-                    {copiedEmail ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-                    <span>{copiedEmail ? 'Copied' : 'Copy Email'}</span>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => void copy(CLUB_INFO.email)}
+                  >
+                    {copyStatus === 'copied' ? (
+                      <Check size={14} aria-hidden="true" />
+                    ) : copyStatus === 'failed' ? (
+                      <AlertCircle size={14} aria-hidden="true" />
+                    ) : (
+                      <Copy size={14} aria-hidden="true" />
+                    )}
+                    <span>{copyLabel}</span>
                   </button>
+                  <span className="visually-hidden" aria-live="polite">
+                    {copyStatus === 'copied'
+                      ? 'Email address copied to clipboard.'
+                      : copyStatus === 'failed'
+                        ? 'Failed to copy email address.'
+                        : ''}
+                  </span>
                   <a href={`mailto:${CLUB_INFO.email}`} className="btn btn-primary btn-sm">
                     Send Email
                   </a>
@@ -403,7 +418,8 @@ export function HomePage() {
                   <h3 style={{ fontSize: '1.35rem', marginTop: '0.25rem' }}>Send a Message</h3>
                 </div>
                 <Link to="/contact#contactForm" className="eyebrow">
-                  Full Membership Form →
+                  <span>Full Membership Form</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
               <ContactForm variant="quick" />
@@ -412,12 +428,9 @@ export function HomePage() {
         </div>
       </section>
 
-      <EventDialog event={selectedEvent} onClose={() => setSelectedEvent(null)} />
+      <EventDialog event={selectedEvent} onClose={closeEventDialog} />
 
-      <NewsletterDialog
-        open={newsletterOpen}
-        onClose={() => setNewsletterOpen(false)}
-      />
+      <NewsletterDialog open={newsletterOpen} onClose={closeNewsletterDialog} />
     </>
   );
 }

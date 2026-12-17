@@ -1,17 +1,23 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Terminal } from 'lucide-react';
+import { CLUB_INFO, HERO_STATS } from '../data/club';
 import { EVENTS } from '../data/events';
+import { RESOURCE_TOPICS } from '../data/resources';
+import { FACULTIES, LEADERSHIP_TEAM } from '../data/team';
 
 interface HistoryEntry {
   cmd: string;
   out: string;
 }
 
+const ACTIVE_MEMBERS_STAT =
+  HERO_STATS.find((stat) => stat.label === 'Members')?.value ?? '50+';
+
 const INITIAL_HISTORY: HistoryEntry[] = [
   {
     cmd: 'status --node',
-    out: 'node: bcet.durgapur | est: 2021 | active_members: 50+ | ctf_labs: online',
+    out: `node: bcet.durgapur | est: ${CLUB_INFO.foundedYear} | active_members: ${ACTIVE_MEMBERS_STAT} | ctf_labs: online`,
   },
 ];
 
@@ -21,6 +27,15 @@ export function InteractiveTerminal() {
   const navigate = useNavigate();
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<HistoryEntry[]>(INITIAL_HISTORY);
+  const joinTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (joinTimerRef.current !== null) {
+        window.clearTimeout(joinTimerRef.current);
+      }
+    };
+  }, []);
 
   const runCommand = (raw: string) => {
     const cmd = raw.trim().toLowerCase();
@@ -36,23 +51,44 @@ export function InteractiveTerminal() {
       out =
         'commands: whoami | events | team | ctf | contact | join | clear\ntip: click any pill below or type a command.';
     } else if (cmd === 'whoami') {
-      out =
-        'CyberCell BCET — Student-led cybersecurity club at Bengal College of Engineering & Technology, Durgapur.';
+      out = `${CLUB_INFO.name} — Student-led cybersecurity club at ${CLUB_INFO.college}, Durgapur.`;
     } else if (cmd === 'events') {
-      const next = EVENTS[0];
-      out = `upcoming: ${next.title} (${next.dateLabel}, ${next.seats})\nlatest: ${EVENTS[1].title} (${EVENTS[1].dateLabel}) · ${EVENTS.length} archived events`;
+      const upcomingEvents = EVENTS.filter((ev) => ev.status === 'upcoming');
+      const archivedEvents = EVENTS.filter((ev) => ev.status === 'past');
+      const nextUpcoming = upcomingEvents[0];
+      const latestArchived = archivedEvents[0];
+
+      const upcomingLine = nextUpcoming
+        ? `upcoming (${upcomingEvents.length}): ${nextUpcoming.title} (${nextUpcoming.dateLabel}, ${nextUpcoming.seats})`
+        : 'upcoming (0): announcements pending';
+      const archivedLine = latestArchived
+        ? `latest archived: ${latestArchived.title} (${latestArchived.dateLabel}) · ${archivedEvents.length} archived events`
+        : `${archivedEvents.length} archived events`;
+      out = `${upcomingLine}\n${archivedLine}`;
     } else if (cmd === 'team') {
-      out =
-        'SCO: Samrat Samanta | J-SCO: Satyam Utsav, Khushi Singh\nFaculty: Mr. Sk Abdul Rahim (President), Dr. Santanu Modak (VP), Mr. Swarup Kr. Hazra Choudhury';
+      const sco = LEADERSHIP_TEAM.filter((m) => m.badge === 'SCO')
+        .map((m) => m.name)
+        .join(', ');
+      const jsco = LEADERSHIP_TEAM.filter((m) => m.badge === 'J-SCO')
+        .map((m) => m.name)
+        .join(', ');
+      const faculty = FACULTIES.map((f) => {
+        const cleanRole = f.role?.replace(/\s*\(CyberCell\)\s*/i, '').trim();
+        return cleanRole ? `${f.name} (${cleanRole})` : f.name;
+      }).join(', ');
+      out = `SCO: ${sco} | J-SCO: ${jsco}\nFaculty: ${faculty}`;
     } else if (cmd === 'ctf') {
-      out =
-        'practice labs: OverTheWire Bandit, picoCTF, TryHackMe, OWASP Top 10\nfocus: Web Security · SQLi · Forensics · Open Source · Secure Dev';
+      const labs = RESOURCE_TOPICS.tools.items.map((item) => item.title).join(', ');
+      out = `practice labs: ${labs}\nfocus: Web Security · SQLi · Forensics · Open Source · Secure Dev`;
     } else if (cmd === 'contact') {
-      out = 'email: cybercell.bcet@gmail.com | tel: +91 6297769455\nlab: Bidhannagar, Durgapur, WB 713212';
+      out = `email: ${CLUB_INFO.email} | tel: ${CLUB_INFO.phone}\nlab: ${CLUB_INFO.shortAddress}`;
     } else if (cmd === 'join') {
       out = 'opening membership & contact intake at /contact...';
       setHistory((prev) => [...prev.slice(-4), { cmd: raw.trim(), out }]);
-      window.setTimeout(() => navigate('/contact'), 350);
+      if (joinTimerRef.current !== null) {
+        window.clearTimeout(joinTimerRef.current);
+      }
+      joinTimerRef.current = window.setTimeout(() => navigate('/contact'), 350);
       return;
     } else {
       out = `command not found: "${raw.trim()}" — run "help" to list supported commands.`;
@@ -131,6 +167,7 @@ export function InteractiveTerminal() {
           id="hero-cli-input"
           className="terminal-input"
           type="text"
+          maxLength={80}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder='type "help" or "events"...'

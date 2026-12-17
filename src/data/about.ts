@@ -64,7 +64,7 @@ export const MILESTONES: Milestone[] = [
     id: 'm-2021-ctf-lab',
     date: '2021',
     title: 'CTF Lab',
-    description: 'Established dedicated CTF labs online for research and learning purpose',
+    description: 'Established dedicated CTF labs online for research and learning purposes',
   },
   {
     id: 'm-2021-ctf-comp',
@@ -76,14 +76,14 @@ export const MILESTONES: Milestone[] = [
     id: 'm-2022-seminar',
     date: '2022',
     title: 'First Seminar',
-    description: 'Organized our first seminar over topic "Ethical Hacking and SQL Injection"',
+    description: 'Organized our first seminar on the topic "Ethical Hacking and SQL Injection"',
   },
   {
     id: 'm-2024-oss',
     date: '2024',
     title: 'Open Source Bootcamp',
     description:
-      'Organized open source contribution bootcamp and introduced about the Hacktoberfest event.',
+      'Organized an open-source contribution bootcamp and introduced students to Hacktoberfest.',
   },
   {
     id: 'm-2025-web',
@@ -94,7 +94,7 @@ export const MILESTONES: Milestone[] = [
   {
     id: 'm-2025-cyberverse',
     date: '2025 Feb 20',
-    title: 'Cyberverse 2K25',
+    title: 'CYBERVERSE 2K25',
     description: 'The Annual event of CyberCell Club of BCET.',
   },
   {
@@ -102,21 +102,21 @@ export const MILESTONES: Milestone[] = [
     date: '2025 Aug 27',
     title: 'Web Development Bootcamp 2K25',
     description:
-      'This bootcamp is organized for the 2nd Years of BCET to know more about web development and this helps to choose their career domain and add a new skill to their resume.',
+      'This bootcamp was organized for 2nd-year BCET students to learn more about web development, helping them choose a career domain and add a new skill to their resume.',
   },
   {
     id: 'm-2025-recruit',
     date: '2025 Sep 10',
-    title: 'Co-ordinator Recruitment 2K25',
+    title: 'Coordinator Recruitment 2K25',
     description:
-      'This is the recruitment event where all the passionate students of BCET are recruited as a member of the CyberCell Club.',
+      'This is the recruitment event where all the passionate students of BCET are recruited as members of the CyberCell Club.',
   },
   {
     id: 'm-2025-github',
     date: '2025 Oct 06',
-    title: 'Github Open Source Workshop 2K25',
+    title: 'GitHub Open Source Workshop 2K25',
     description:
-      'The open source workshop for the community to get their hands on over the github and open source contributions.',
+      'An open-source workshop for the community to get hands-on experience with GitHub and open-source contributions.',
   },
   {
     id: 'm-2026-cyberverse',
@@ -133,7 +133,7 @@ export const MILESTONES: Milestone[] = [
   {
     id: 'm-2026-recruit',
     date: '2026 Sep 27',
-    title: 'Co-ordinator Recruitment 2K26',
+    title: 'Coordinator Recruitment 2K26',
     description: 'Recruitment for passionate students to join the CyberCell Club of BCET.',
   },
   {
@@ -185,7 +185,7 @@ export const LEADERSHIP_PHILOSOPHY: LeadershipPillar[] = [
   {
     title: 'Mentorship Culture',
     description:
-      'Senior Batch mentors and alumni guide incoming coordinators and organizers from fundamentals through real-world security practice.',
+      'Senior batch mentors and alumni guide incoming coordinators and organizers from fundamentals through real-world security practice.',
   },
   {
     title: 'Distributed Leadership',

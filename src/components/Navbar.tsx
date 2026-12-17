@@ -1,13 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { CLUB_INFO, NAV_LINKS } from '../data/club';
 import { useTheme } from '../hooks/useTheme';
 
+function isRouteActive(pathname: string, target: string): boolean {
+  if (target === '/') return pathname === '/';
+  return pathname === target || pathname.startsWith(`${target}/`);
+}
+
 export function Navbar() {
   const { scheme, toggleScheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement | null>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -26,7 +32,10 @@ export function Navbar() {
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -57,13 +66,7 @@ export function Navbar() {
                   to={item.to}
                   end={item.to === '/'}
                   className="nav-link"
-                  aria-current={
-                    (item.to === '/'
-                      ? location.pathname === '/'
-                      : location.pathname.startsWith(item.to))
-                      ? 'page'
-                      : undefined
-                  }
+                  aria-current={isRouteActive(location.pathname, item.to) ? 'page' : undefined}
                 >
                   <span className="nav-code">{item.code}</span>
                   <span>{item.label}</span>
@@ -98,6 +101,7 @@ export function Navbar() {
           </Link>
 
           <button
+            ref={menuToggleRef}
             type="button"
             className="mobile-menu-toggle"
             aria-expanded={menuOpen}
@@ -119,13 +123,7 @@ export function Navbar() {
                 <Link
                   to={item.to}
                   className="mobile-drawer-link"
-                  aria-current={
-                    (item.to === '/'
-                      ? location.pathname === '/'
-                      : location.pathname.startsWith(item.to))
-                      ? 'page'
-                      : undefined
-                  }
+                  aria-current={isRouteActive(location.pathname, item.to) ? 'page' : undefined}
                 >
                   <span>{item.label}</span>
                   <span className="nav-code">{item.code}</span>

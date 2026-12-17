@@ -1,31 +1,88 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BootPreloader } from './components/BootPreloader';
 import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { EventsPage } from './pages/EventsPage';
-import { TeamPage } from './pages/TeamPage';
-import { AlumniPage } from './pages/AlumniPage';
-import { ContactPage } from './pages/ContactPage';
-import { NotFoundPage } from './pages/NotFoundPage';
+
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+);
+const EventsPage = lazy(() =>
+  import('./pages/EventsPage').then((m) => ({ default: m.EventsPage })),
+);
+const TeamPage = lazy(() =>
+  import('./pages/TeamPage').then((m) => ({ default: m.TeamPage })),
+);
+const AlumniPage = lazy(() =>
+  import('./pages/AlumniPage').then((m) => ({ default: m.AlumniPage })),
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+);
+
+function RouteFallback() {
+  return (
+    <section className="page-banner" aria-busy="true">
+      <div className="container page-banner-inner">
+        <span className="eyebrow">// loading module...</span>
+      </div>
+    </section>
+  );
+}
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      const targetId = hash.slice(1);
-      window.setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 60);
-    } else {
+    if (!hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      return undefined;
     }
+
+    const targetId = hash.slice(1);
+    if (!targetId) return undefined;
+
+    const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth';
+
+    let observer: MutationObserver | null = null;
+    let fallbackTimer = 0;
+
+    const tryScroll = (): boolean => {
+      const el = document.getElementById(targetId);
+      if (!el) return false;
+      el.scrollIntoView({ behavior, block: 'start' });
+      return true;
+    };
+
+    const initialTimer = window.setTimeout(() => {
+      if (tryScroll()) return;
+
+      const root = document.getElementById('main-content') ?? document.body;
+      observer = new MutationObserver(() => {
+        if (tryScroll()) {
+          observer?.disconnect();
+          observer = null;
+          window.clearTimeout(fallbackTimer);
+        }
+      });
+      observer.observe(root, { childList: true, subtree: true });
+      fallbackTimer = window.setTimeout(() => {
+        observer?.disconnect();
+        observer = null;
+      }, 3000);
+    }, 60);
+
+    return () => {
+      window.clearTimeout(initialTimer);
+      window.clearTimeout(fallbackTimer);
+      observer?.disconnect();
+    };
   }, [pathname, hash]);
 
   return null;
@@ -60,19 +117,19 @@ export function App() {
       </a>
       <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/events" element={<EventsPage />} />
-          <Route path="/team" element={<TeamPage />} />
-          <Route path="/alumni" element={<AlumniPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/events" element={<EventsPage />} />
+            <Route path="/team" element={<TeamPage />} />
+            <Route path="/alumni" element={<AlumniPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
     </BrowserRouter>
   );
 }
-
-export default App;

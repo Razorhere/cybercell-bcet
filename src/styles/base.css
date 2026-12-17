@@ -6,7 +6,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 1.5rem);
   text-size-adjust: 100%;
+}
+
+[id] {
+  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -153,6 +158,25 @@ svg {
   gap: 0.5rem;
 }
 
+a.eyebrow {
+  min-height: 32px;
+  padding: 0.35rem 0.5rem;
+  margin-block: -0.35rem;
+  border-radius: var(--radius-sm);
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+a.eyebrow:hover {
+  color: var(--text-hi);
+  background: var(--cool-soft);
+}
+
+@media (pointer: coarse) {
+  a.eyebrow {
+    min-height: 44px;
+  }
+}
+
 .section {
   padding-block: clamp(3.5rem, 6vw, 5.5rem);
   position: relative;
@@ -165,6 +189,18 @@ svg {
   margin-bottom: 2.25rem;
 }
 
+.section-header .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .section-header {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+}
+
 .section-index {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -175,12 +211,6 @@ svg {
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-sm);
   flex-shrink: 0;
-}
-
-.section-heading-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
 }
 
 .section-title {

@@ -35,9 +35,9 @@ export function EventDialog({ event, onClose }: EventDialogProps) {
           </div>
 
           <div style={{ display: 'grid', gap: '0.55rem' }}>
-            <h2 style={{ fontSize: '0.95rem', fontFamily: 'var(--font-mono)', color: 'var(--cool)' }}>
+            <h3 style={{ fontSize: '0.95rem', fontFamily: 'var(--font-mono)', color: 'var(--cool)' }}>
               // highlights
-            </h2>
+            </h3>
             <ul style={{ margin: 0, paddingLeft: '1.2rem', display: 'grid', gap: '0.4rem', color: 'var(--text-2)' }}>
               {event.highlights.map((item) => (
                 <li key={item}>{item}</li>

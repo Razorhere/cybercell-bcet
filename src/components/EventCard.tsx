@@ -53,6 +53,7 @@ export function EventCard({ event, onInspect }: EventCardProps) {
           type="button"
           className="btn btn-ghost btn-sm"
           onClick={() => onInspect(event)}
+          aria-label={`View details for ${event.title}`}
         >
           <span>Details</span>
           <ArrowUpRight size={14} aria-hidden="true" />

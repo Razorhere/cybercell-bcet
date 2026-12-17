@@ -1,7 +1,15 @@
+import { CLUB_INFO } from '../data/club';
 import type { ClubEvent } from '../data/events';
 
-const VENUE_LOCATION =
-  'Bengal College of Engineering and Technology, Durgapur, West Bengal 713212';
+const VENUE_LOCATION = `${CLUB_INFO.college}, ${CLUB_INFO.shortAddress}`;
+
+function escapeIcsText(value: string): string {
+  return value
+    .replace(/\\/g, '\\\\')
+    .replace(/\r\n|\r|\n/g, '\\n')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,');
+}
 
 function formatUtcDate(date: Date): string {
   return [
@@ -41,7 +49,7 @@ export function getGoogleCalendarUrl(event: ClubEvent): string | null {
     action: 'TEMPLATE',
     text: event.title,
     dates: `${span.start}/${span.end}`,
-    details: `${event.description} (${event.seats}) — CyberCell BCET`,
+    details: `${event.description} (${event.seats}) — ${CLUB_INFO.name}`,
     location: VENUE_LOCATION,
   });
 
@@ -54,24 +62,22 @@ export function downloadEventIcs(event: ClubEvent): void {
   const span = getDateSpan(event.isoDate);
   if (!span) return;
 
-  const cleanSummary = event.title.replace(/[\r\n,;]/g, ' ');
-  const cleanDesc = `${event.description} (${event.seats}) — CyberCell BCET`.replace(
-    /[\r\n]/g,
-    ' ',
-  );
+  const cleanSummary = escapeIcsText(event.title);
+  const cleanDesc = escapeIcsText(`${event.description} (${event.seats}) — ${CLUB_INFO.name}`);
+  const cleanLocation = escapeIcsText(VENUE_LOCATION);
 
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//CyberCell BCET//Events Calendar//EN',
+    `PRODID:-//${CLUB_INFO.name}//Events Calendar//EN`,
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    `UID:${event.id}@cybercellbcet.web.app`,
+    `UID:${event.id}@cybercell-bcet`,
     `DTSTART;VALUE=DATE:${span.start}`,
     `DTEND;VALUE=DATE:${span.end}`,
     `SUMMARY:${cleanSummary}`,
     `DESCRIPTION:${cleanDesc}`,
-    `LOCATION:${VENUE_LOCATION}`,
+    `LOCATION:${cleanLocation}`,
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');
@@ -84,5 +90,5 @@ export function downloadEventIcs(event: ClubEvent): void {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

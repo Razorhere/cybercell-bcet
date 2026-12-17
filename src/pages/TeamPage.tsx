@@ -11,33 +11,67 @@ import {
   SOCIAL_MEDIA_HANDLERS,
   type MemberEntry,
 } from '../data/team';
+import { filterMembersByQuery } from '../utils/members';
 import { WaveCanvas } from '../components/WaveCanvas';
 import { MemberPortrait } from '../components/MemberPortrait';
+import { MemberTile } from '../components/MemberTile';
 
 type CoreTab = 'all' | 'mentors' | 'organizers' | 'coordinators';
+
+function PortraitCard({
+  member,
+  priority = false,
+}: {
+  member: MemberEntry;
+  priority?: boolean;
+}) {
+  return (
+    <article className="cyber-card portrait-card">
+      <div className="portrait-frame">
+        <MemberPortrait member={member} priority={priority} />
+        <div>
+          {member.badge ? (
+            <span className="tag-pill" style={{ marginBottom: '0.4rem', display: 'inline-block' }}>
+              {member.badge}
+            </span>
+          ) : null}
+          <h3 style={{ fontSize: '1.18rem' }}>{member.name}</h3>
+          <p className="member-tile-role">{member.role}</p>
+          <p className="pillar-desc" style={{ fontSize: '0.85rem', marginTop: '0.15rem' }}>
+            {member.department}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export function TeamPage() {
   const [tab, setTab] = useState<CoreTab>('all');
   const [query, setQuery] = useState('');
 
-  const normalizedQuery = query.trim().toLowerCase();
+  const trimmedQuery = query.trim();
 
-  const filterList = (list: MemberEntry[]) => {
-    if (!normalizedQuery) return list;
-    return list.filter(
-      (m) =>
-        m.name.toLowerCase().includes(normalizedQuery) ||
-        m.department.toLowerCase().includes(normalizedQuery) ||
-        (m.role?.toLowerCase().includes(normalizedQuery) ?? false),
-    );
-  };
-
-  const mentors = useMemo(() => filterList(BATCH_2027_MENTORS), [normalizedQuery]);
-  const organizers = useMemo(() => filterList(ORGANIZERS), [normalizedQuery]);
-  const coordinators = useMemo(() => filterList(COORDINATORS), [normalizedQuery]);
+  const mentors = useMemo(
+    () => filterMembersByQuery(BATCH_2027_MENTORS, trimmedQuery),
+    [trimmedQuery],
+  );
+  const organizers = useMemo(
+    () => filterMembersByQuery(ORGANIZERS, trimmedQuery),
+    [trimmedQuery],
+  );
+  const coordinators = useMemo(
+    () => filterMembersByQuery(COORDINATORS, trimmedQuery),
+    [trimmedQuery],
+  );
 
   const totalCore =
     BATCH_2027_MENTORS.length + ORGANIZERS.length + COORDINATORS.length;
+
+  const visibleCoreCount =
+    (tab === 'all' || tab === 'mentors' ? mentors.length : 0) +
+    (tab === 'all' || tab === 'organizers' ? organizers.length : 0) +
+    (tab === 'all' || tab === 'coordinators' ? coordinators.length : 0);
 
   return (
     <>
@@ -64,23 +98,7 @@ export function TeamPage() {
             </div>
             <div className="grid-3">
               {LEADERSHIP_TEAM.map((member) => (
-                <article key={member.name} className="cyber-card portrait-card">
-                  <div className="portrait-frame">
-                    <MemberPortrait member={member} />
-                    <div>
-                      {member.badge ? (
-                        <span className="tag-pill" style={{ marginBottom: '0.4rem', display: 'inline-block' }}>
-                          {member.badge}
-                        </span>
-                      ) : null}
-                      <h3 style={{ fontSize: '1.18rem' }}>{member.name}</h3>
-                      <p className="member-tile-role">{member.role}</p>
-                      <p className="pillar-desc" style={{ fontSize: '0.85rem', marginTop: '0.15rem' }}>
-                        {member.department}
-                      </p>
-                    </div>
-                  </div>
-                </article>
+                <PortraitCard key={member.name} member={member} priority />
               ))}
             </div>
           </div>
@@ -93,23 +111,7 @@ export function TeamPage() {
             </div>
             <div className="grid-3">
               {SOCIAL_MEDIA_HANDLERS.map((member) => (
-                <article key={member.name} className="cyber-card portrait-card">
-                  <div className="portrait-frame">
-                    <MemberPortrait member={member} />
-                    <div>
-                      {member.badge ? (
-                        <span className="tag-pill" style={{ marginBottom: '0.4rem', display: 'inline-block' }}>
-                          {member.badge}
-                        </span>
-                      ) : null}
-                      <h3 style={{ fontSize: '1.18rem' }}>{member.name}</h3>
-                      <p className="member-tile-role">{member.role}</p>
-                      <p className="pillar-desc" style={{ fontSize: '0.85rem', marginTop: '0.15rem' }}>
-                        {member.department}
-                      </p>
-                    </div>
-                  </div>
-                </article>
+                <PortraitCard key={member.name} member={member} />
               ))}
             </div>
           </div>
@@ -122,24 +124,12 @@ export function TeamPage() {
             </div>
             <div className="grid-2" style={{ marginBottom: '1rem' }}>
               {FOUNDERS.map((m) => (
-                <div key={m.name} className="member-tile">
-                  <div>
-                    <div className="member-tile-name">{m.name}</div>
-                    <div className="member-tile-role">{m.role}</div>
-                  </div>
-                  <span className="member-tile-dept">{m.department}</span>
-                </div>
+                <MemberTile key={m.name} member={m} showRole />
               ))}
             </div>
             <div className="grid-3">
               {FACULTIES.map((m) => (
-                <div key={m.name} className="member-tile">
-                  <div>
-                    <div className="member-tile-name">{m.name}</div>
-                    <div className="member-tile-role">{m.role}</div>
-                  </div>
-                  <span className="member-tile-dept">{m.department}</span>
-                </div>
+                <MemberTile key={m.name} member={m} showRole />
               ))}
             </div>
           </div>
@@ -157,6 +147,10 @@ export function TeamPage() {
             <h2 className="section-title">Core Team Members</h2>
             <span className="section-rule" aria-hidden="true" />
           </div>
+          <p className="section-subtitle">
+            Filter or search Core Team Members (Mentors, Organizers &amp; Coordinators) by name or
+            department.
+          </p>
 
           <div className="search-toolbar">
             <div className="filter-tabs" role="group" aria-label="Filter core team by role">
@@ -197,17 +191,25 @@ export function TeamPage() {
             <div className="search-box-wrap">
               <Search size={16} className="search-box-icon" aria-hidden="true" />
               <label htmlFor="team-search" className="visually-hidden">
-                Search team members by name or department
+                Search Core Team Members (Mentors, Organizers &amp; Coordinators) by name or
+                department
               </label>
               <input
                 id="team-search"
                 type="search"
+                maxLength={80}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by name or department..."
+                placeholder="Search Mentors, Organizers & Coordinators..."
                 className="search-box-input"
               />
             </div>
+          </div>
+
+          <div className="eyebrow" role="status" aria-live="polite" style={{ marginBottom: '1.25rem' }}>
+            Showing {visibleCoreCount} of {totalCore} core team{' '}
+            {visibleCoreCount === 1 ? 'member' : 'members'}
+            {trimmedQuery ? ` matching "${trimmedQuery}"` : ''}
           </div>
 
           <div style={{ display: 'grid', gap: '2.25rem' }}>
@@ -218,10 +220,7 @@ export function TeamPage() {
                 </span>
                 <div className="roster-grid">
                   {mentors.map((m) => (
-                    <div key={m.name} className="member-tile">
-                      <div className="member-tile-name">{m.name}</div>
-                      <span className="member-tile-dept">{m.department}</span>
-                    </div>
+                    <MemberTile key={m.name} member={m} />
                   ))}
                 </div>
               </div>
@@ -234,10 +233,7 @@ export function TeamPage() {
                 </span>
                 <div className="roster-grid">
                   {organizers.map((m) => (
-                    <div key={m.name} className="member-tile">
-                      <div className="member-tile-name">{m.name}</div>
-                      <span className="member-tile-dept">{m.department}</span>
-                    </div>
+                    <MemberTile key={m.name} member={m} />
                   ))}
                 </div>
               </div>
@@ -250,18 +246,17 @@ export function TeamPage() {
                 </span>
                 <div className="roster-grid">
                   {coordinators.map((m) => (
-                    <div key={m.name} className="member-tile">
-                      <div className="member-tile-name">{m.name}</div>
-                      <span className="member-tile-dept">{m.department}</span>
-                    </div>
+                    <MemberTile key={m.name} member={m} />
                   ))}
                 </div>
               </div>
             ) : null}
 
-            {mentors.length === 0 && organizers.length === 0 && coordinators.length === 0 ? (
+            {visibleCoreCount === 0 ? (
               <div className="cyber-card">
-                <p className="pillar-desc">No team members matched &ldquo;{query}&rdquo;.</p>
+                <p className="pillar-desc">
+                  No core team members matched &ldquo;{trimmedQuery || query}&rdquo;.
+                </p>
               </div>
             ) : null}
           </div>

@@ -7,7 +7,7 @@ interface WaveCanvasProps {
 
 /**
  * Animated flowing topographic wave canvas inspired by modern security terminals.
- * Renders a crisp static frame when prefers-reduced-motion: reduce is active.
+ * Pauses offscreen/backgrounded animation and renders a static frame for reduced motion.
  */
 export function WaveCanvas({ density = 14, className = '' }: WaveCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -20,10 +20,12 @@ export function WaveCanvas({ density = 14, className = '' }: WaveCanvasProps) {
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let animId = 0;
-    let time = 0;
+    let time = 0.6;
+    let lastTime = 0;
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let isIntersecting = true;
 
     const readPalette = () => {
       const styles = getComputedStyle(document.documentElement);
@@ -82,44 +84,86 @@ export function WaveCanvas({ density = 14, className = '' }: WaveCanvasProps) {
       }
     };
 
-    const loop = () => {
-      time += 0.012;
+    const shouldAnimate = () =>
+      !motionQuery.matches && isIntersecting && document.visibilityState === 'visible';
+
+    const stopLoop = () => {
+      if (animId !== 0) {
+        window.cancelAnimationFrame(animId);
+        animId = 0;
+      }
+      lastTime = 0;
+    };
+
+    const loop = (now: number) => {
+      if (!shouldAnimate()) {
+        animId = 0;
+        lastTime = 0;
+        return;
+      }
+      if (lastTime === 0) lastTime = now;
+      const deltaTime = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+      time += deltaTime * 0.72;
       drawFrame(time);
       animId = window.requestAnimationFrame(loop);
     };
 
-    resize();
-    if (motionQuery.matches) {
-      drawFrame(0.6);
-    } else {
-      animId = window.requestAnimationFrame(loop);
-    }
+    const startLoop = () => {
+      if (animId === 0 && shouldAnimate()) {
+        lastTime = 0;
+        animId = window.requestAnimationFrame(loop);
+      }
+    };
 
-    const observer = new ResizeObserver(() => {
+    resize();
+    drawFrame(time);
+    startLoop();
+
+    const resizeObserver = new ResizeObserver(() => {
       resize();
-      if (motionQuery.matches) drawFrame(0.6);
+      if (!shouldAnimate()) drawFrame(time);
     });
-    observer.observe(canvas);
+    resizeObserver.observe(canvas);
+
+    const intersectionObserver =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver((entries) => {
+            const entry = entries[0];
+            isIntersecting = entry ? entry.isIntersecting : true;
+            if (shouldAnimate()) startLoop();
+            else stopLoop();
+          })
+        : null;
+    intersectionObserver?.observe(canvas);
+
+    const onVisibilityChange = () => {
+      if (shouldAnimate()) startLoop();
+      else stopLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     const onThemeChange = () => {
       palette = readPalette();
-      if (motionQuery.matches) drawFrame(0.6);
+      if (!shouldAnimate()) drawFrame(time);
     };
     window.addEventListener('cybercell-theme-change', onThemeChange);
 
     const onMotionChange = () => {
-      window.cancelAnimationFrame(animId);
-      if (motionQuery.matches) {
-        drawFrame(0.6);
+      if (shouldAnimate()) {
+        startLoop();
       } else {
-        animId = window.requestAnimationFrame(loop);
+        stopLoop();
+        drawFrame(time);
       }
     };
     motionQuery.addEventListener('change', onMotionChange);
 
     return () => {
-      window.cancelAnimationFrame(animId);
-      observer.disconnect();
+      stopLoop();
+      resizeObserver.disconnect();
+      intersectionObserver?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('cybercell-theme-change', onThemeChange);
       motionQuery.removeEventListener('change', onMotionChange);
     };

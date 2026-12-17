@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Bell } from 'lucide-react';
 import { EVENTS, type ClubEvent } from '../data/events';
 import { WaveCanvas } from '../components/WaveCanvas';
@@ -13,6 +13,9 @@ export function EventsPage() {
   const [filter, setFilter] = useState<FilterType>('all');
   const [selectedEvent, setSelectedEvent] = useState<ClubEvent | null>(null);
   const [newsletterOpen, setNewsletterOpen] = useState(false);
+
+  const closeEventDialog = useCallback(() => setSelectedEvent(null), []);
+  const closeNewsletterDialog = useCallback(() => setNewsletterOpen(false), []);
 
   const visibleEvents = EVENTS.filter((ev) => {
     if (filter === 'all') return true;
@@ -116,6 +119,7 @@ export function EventsPage() {
             </button>
           </div>
 
+          <h2 className="visually-hidden">Event Catalog</h2>
           <div className="grid-3">
             {visibleEvents.map((ev) => (
               <EventCard key={ev.id} event={ev} onInspect={setSelectedEvent} />
@@ -124,11 +128,11 @@ export function EventsPage() {
         </div>
       </section>
 
-      <EventDialog event={selectedEvent} onClose={() => setSelectedEvent(null)} />
+      <EventDialog event={selectedEvent} onClose={closeEventDialog} />
 
       <NewsletterDialog
         open={newsletterOpen}
-        onClose={() => setNewsletterOpen(false)}
+        onClose={closeNewsletterDialog}
         title="Event Dispatch Subscription"
       />
     </>

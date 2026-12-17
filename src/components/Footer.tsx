@@ -1,8 +1,18 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Copy, ExternalLink, Github, Instagram, Linkedin, Facebook } from 'lucide-react';
+import {
+  AlertCircle,
+  Check,
+  Copy,
+  ExternalLink,
+  Facebook,
+  Github,
+  Instagram,
+  Linkedin,
+} from 'lucide-react';
 import { CLUB_INFO, SOCIAL_LINKS } from '../data/club';
 import { LEGAL_TOPICS, RESOURCE_TOPICS, type LegalTopic, type ResourceTopic } from '../data/resources';
+import { useCopyToClipboard } from '../hooks/useCopyToClipboard';
 import { CyberDialog } from './CyberDialog';
 import { NewsletterDialog } from './NewsletterDialog';
 
@@ -21,20 +31,22 @@ function SocialIcon({ id }: { id: (typeof SOCIAL_LINKS)[number]['id'] }) {
 
 export function Footer() {
   const [modal, setModal] = useState<ActiveModal>(null);
-  const [copiedCmd, setCopiedCmd] = useState(false);
+  const { status: copyStatus, copy } = useCopyToClipboard();
 
-  const handleCopyClone = async () => {
-    try {
-      await navigator.clipboard.writeText(CLUB_INFO.repoCommand);
-      setCopiedCmd(true);
-      window.setTimeout(() => setCopiedCmd(false), 1800);
-    } catch {
-      // Clipboard fallback not needed when restricted
-    }
-  };
+  const closeModal = useCallback(() => setModal(null), []);
+
+  const githubUrl =
+    SOCIAL_LINKS.find((item) => item.id === 'github')?.url ?? 'https://github.com/CYBERCELL-BCET';
 
   const resourceData = modal?.kind === 'resource' ? RESOURCE_TOPICS[modal.id] : null;
   const legalData = modal?.kind === 'legal' ? LEGAL_TOPICS[modal.id] : null;
+
+  const copyLabel =
+    copyStatus === 'copied'
+      ? 'Copied'
+      : copyStatus === 'failed'
+        ? 'Copy failed'
+        : 'Copy command';
 
   return (
     <footer className="site-footer">
@@ -44,7 +56,7 @@ export function Footer() {
             <Link to="/" className="brand-link">
               <img
                 src={CLUB_INFO.logoPath}
-                alt="CyberCell BCET crest"
+                alt=""
                 className="brand-logo"
                 width={34}
                 height={34}
@@ -183,12 +195,29 @@ export function Footer() {
             <div className="footer-cli-code">$ {CLUB_INFO.repoCommand}</div>
           </div>
           <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={handleCopyClone}>
-              {copiedCmd ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-              <span>{copiedCmd ? 'Copied' : 'Copy command'}</span>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => void copy(CLUB_INFO.repoCommand)}
+            >
+              {copyStatus === 'copied' ? (
+                <Check size={14} aria-hidden="true" />
+              ) : copyStatus === 'failed' ? (
+                <AlertCircle size={14} aria-hidden="true" />
+              ) : (
+                <Copy size={14} aria-hidden="true" />
+              )}
+              <span>{copyLabel}</span>
             </button>
+            <span className="visually-hidden" aria-live="polite">
+              {copyStatus === 'copied'
+                ? 'Clone command copied to clipboard.'
+                : copyStatus === 'failed'
+                  ? 'Failed to copy clone command.'
+                  : ''}
+            </span>
             <a
-              href="https://github.com/CYBERCELL-BCET"
+              href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary btn-sm"
@@ -229,7 +258,7 @@ export function Footer() {
 
       <CyberDialog
         open={Boolean(resourceData)}
-        onClose={() => setModal(null)}
+        onClose={closeModal}
         title={resourceData?.label ?? ''}
         eyebrow={resourceData?.tag}
       >
@@ -259,6 +288,7 @@ export function Footer() {
                       rel="noopener noreferrer"
                       className="eyebrow"
                       style={{ marginTop: '0.55rem' }}
+                      aria-label={`Open ${item.title}`}
                     >
                       <span>Open platform</span>
                       <ExternalLink size={13} aria-hidden="true" />
@@ -273,7 +303,7 @@ export function Footer() {
 
       <CyberDialog
         open={Boolean(legalData)}
-        onClose={() => setModal(null)}
+        onClose={closeModal}
         title={legalData?.title ?? ''}
         eyebrow={legalData?.updated}
       >
@@ -281,7 +311,7 @@ export function Footer() {
           <div style={{ display: 'grid', gap: '1rem' }}>
             {legalData.sections.map((sec) => (
               <div key={sec.heading}>
-                <h2 style={{ fontSize: '1.05rem', marginBottom: '0.35rem' }}>{sec.heading}</h2>
+                <h3 style={{ fontSize: '1.05rem', marginBottom: '0.35rem' }}>{sec.heading}</h3>
                 <p style={{ color: 'var(--text-2)', fontSize: '0.94rem' }}>{sec.body}</p>
               </div>
             ))}
@@ -291,7 +321,7 @@ export function Footer() {
 
       <NewsletterDialog
         open={modal?.kind === 'newsletter'}
-        onClose={() => setModal(null)}
+        onClose={closeModal}
         title="Subscribe to Event Dispatches"
       />
     </footer>

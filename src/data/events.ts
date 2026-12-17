@@ -32,7 +32,7 @@ export const EVENTS: ClubEvent[] = [
   },
   {
     id: 'coordinator-recruitment-2k26',
-    title: 'Co-ordinator Recruitment 2K26',
+    title: 'Coordinator Recruitment 2K26',
     dateLabel: 'Sep 27',
     year: '2026',
     isoDate: '27092026',
@@ -80,17 +80,17 @@ export const EVENTS: ClubEvent[] = [
   },
   {
     id: 'github-open-source-2k25',
-    title: 'Github Open Source Workshop 2K25',
+    title: 'GitHub Open Source Workshop 2K25',
     dateLabel: 'Oct 06',
     year: '2025',
     isoDate: '06102025',
     status: 'past',
     category: 'workshop',
     description:
-      'The open source workshop for the community to get their hands on over the github and open source contributions.',
+      'An open-source workshop for the community to get hands-on experience with GitHub and open-source contributions.',
     seats: '200-250 seats',
     duration: '1-2 Days',
-    tags: ['Open Source', 'Github', 'Workshop'],
+    tags: ['Open Source', 'GitHub', 'Workshop'],
     highlights: [
       'Guided students through their first open-source issues, forks, and pull requests',
       'Covered commit conventions, code reviews, and Hacktoberfest contribution standards',
@@ -98,14 +98,14 @@ export const EVENTS: ClubEvent[] = [
   },
   {
     id: 'coordinator-recruitment-2k25',
-    title: 'Co-ordinator Recruitment 2K25',
+    title: 'Coordinator Recruitment 2K25',
     dateLabel: 'Sep 10',
     year: '2025',
     isoDate: '10092025',
     status: 'past',
     category: 'recruitment',
     description:
-      'This is the recruitment event where all the passionate students of BCET are recruited as a member of the CyberCell Club.',
+      'This is the recruitment event where all the passionate students of BCET are recruited as members of the CyberCell Club.',
     seats: '20 seats',
     duration: '3-4 Days',
     tags: ['Recruitment', 'Members'],
@@ -123,7 +123,7 @@ export const EVENTS: ClubEvent[] = [
     status: 'past',
     category: 'bootcamp',
     description:
-      'This bootcamp is organized for the 2nd Years of BCET to know more about web development and this helps to choose their career domain and add a new skill to their resume.',
+      'This bootcamp was organized for 2nd-year BCET students to learn more about web development, helping them choose a career domain and add a new skill to their resume.',
     seats: '150-200 seats',
     duration: '5-7 Days',
     tags: ['Bootcamp', 'Web Dev', 'HTML', 'CSS', 'JS'],
@@ -134,7 +134,7 @@ export const EVENTS: ClubEvent[] = [
   },
   {
     id: 'cyberverse-2k25',
-    title: 'Cyberverse 2K25',
+    title: 'CYBERVERSE 2K25',
     dateLabel: 'Feb 20',
     year: '2025',
     isoDate: '20022025',

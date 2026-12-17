@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { ALUMNI_BATCHES } from '../data/alumni';
+import { filterMembersByQuery } from '../utils/members';
 import { WaveCanvas } from '../components/WaveCanvas';
+import { MemberTile } from '../components/MemberTile';
 
 export function AlumniPage() {
   const [selectedBatch, setSelectedBatch] = useState<string>('all');
   const [query, setQuery] = useState('');
 
-  const normalizedQuery = query.trim().toLowerCase();
+  const trimmedQuery = query.trim();
 
   const totalAlumni = useMemo(
     () => ALUMNI_BATCHES.reduce((acc, b) => acc + b.members.length, 0),
@@ -20,17 +22,15 @@ export function AlumniPage() {
     )
       .map((batch) => ({
         ...batch,
-        members: normalizedQuery
-          ? batch.members.filter(
-              (m) =>
-                m.name.toLowerCase().includes(normalizedQuery) ||
-                m.department.toLowerCase().includes(normalizedQuery) ||
-                (m.role?.toLowerCase().includes(normalizedQuery) ?? false),
-            )
-          : batch.members,
+        members: filterMembersByQuery(batch.members, trimmedQuery),
       }))
       .filter((b) => b.members.length > 0);
-  }, [normalizedQuery, selectedBatch]);
+  }, [trimmedQuery, selectedBatch]);
+
+  const visibleAlumniCount = useMemo(
+    () => visibleBatches.reduce((acc, b) => acc + b.members.length, 0),
+    [visibleBatches],
+  );
 
   return (
     <>
@@ -40,8 +40,8 @@ export function AlumniPage() {
           <span className="eyebrow">// 04 · graduate network · 2022–2026</span>
           <h1 className="page-banner-title">Our Alumni</h1>
           <p className="page-banner-subtitle">
-            Meet the passionate individuals driving CyberCell BCET forward with innovation and
-            dedication
+            Celebrating our graduated coordinators, founders, and club leaders from Batches
+            2022–2026
           </p>
         </div>
       </section>
@@ -79,12 +79,18 @@ export function AlumniPage() {
               <input
                 id="alumni-search"
                 type="search"
+                maxLength={80}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search name, role, or dept..."
                 className="search-box-input"
               />
             </div>
+          </div>
+
+          <div className="eyebrow" role="status" aria-live="polite" style={{ marginBottom: '1.25rem' }}>
+            Showing {visibleAlumniCount} of {totalAlumni} alumni
+            {trimmedQuery ? ` matching "${trimmedQuery}"` : ''}
           </div>
 
           <div style={{ display: 'grid', gap: '3rem' }}>
@@ -99,15 +105,7 @@ export function AlumniPage() {
 
                 <div className="roster-grid">
                   {batch.members.map((member) => (
-                    <div key={`${batch.year}-${member.name}`} className="member-tile">
-                      <div>
-                        <div className="member-tile-name">{member.name}</div>
-                        {member.role ? (
-                          <div className="member-tile-role">{member.role}</div>
-                        ) : null}
-                      </div>
-                      <span className="member-tile-dept">{member.department}</span>
-                    </div>
+                    <MemberTile key={`${batch.year}-${member.name}`} member={member} showRole />
                   ))}
                 </div>
               </div>
@@ -115,7 +113,7 @@ export function AlumniPage() {
 
             {visibleBatches.length === 0 ? (
               <div className="cyber-card">
-                <p className="pillar-desc">No alumni matched &ldquo;{query}&rdquo;.</p>
+                <p className="pillar-desc">No alumni matched &ldquo;{trimmedQuery || query}&rdquo;.</p>
               </div>
             ) : null}
           </div>

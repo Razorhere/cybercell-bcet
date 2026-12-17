@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b0b0d" />
     <script>
       (function () {
         var meta = document.querySelector('meta[name="color-scheme"]');
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
         var scheme = "dark";
         try {
           var stored = localStorage.getItem("cybercell-color-scheme");
@@ -15,6 +17,9 @@
           }
         } catch (e) {}
         if (meta) meta.setAttribute("content", scheme);
+        if (themeMeta) {
+          themeMeta.setAttribute("content", scheme === "light" ? "#f5f3ef" : "#0b0b0d");
+        }
       })();
     </script>
     <title>CyberCell BCET — Official Cybersecurity Club</title>
@@ -22,6 +27,21 @@
       name="description"
       content="Official website of CyberCell BCET - Empowering future cybersecurity professionals through innovation, learning, and collaboration."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CyberCell BCET" />
+    <meta property="og:title" content="CyberCell BCET — Official Cybersecurity Club" />
+    <meta
+      property="og:description"
+      content="Official website of CyberCell BCET - Empowering future cybersecurity professionals through innovation, learning, and collaboration."
+    />
+    <meta property="og:image" content="/images/cybercell-bcet-logo.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="CyberCell BCET — Official Cybersecurity Club" />
+    <meta
+      name="twitter:description"
+      content="Official website of CyberCell BCET - Empowering future cybersecurity professionals through innovation, learning, and collaboration."
+    />
+    <meta name="twitter:image" content="/images/cybercell-bcet-logo.jpg" />
     <meta
       name="google-site-verification"
       content="Wezc36o3KD24mfnooJGTSrFW1nY7hPy_MFjlEWEnyTY"
@@ -30,7 +50,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>

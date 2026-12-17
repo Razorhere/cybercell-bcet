@@ -1,33 +1,37 @@
-import { useRef, useState } from 'react';
-import { Check, Clock, Copy, Mail, MapPin, Phone } from 'lucide-react';
+import { useState } from 'react';
+import { AlertCircle, Check, Clock, Copy, Mail, MapPin, Phone } from 'lucide-react';
 import { CLUB_INFO, SOCIAL_LINKS } from '../data/club';
 import { CONTACT_FAQS, REGULAR_HOURS, WORKSHOP_HOURS } from '../data/contact';
+import { useCopyToClipboard } from '../hooks/useCopyToClipboard';
 import { WaveCanvas } from '../components/WaveCanvas';
 import { ContactForm } from '../components/ContactForm';
 
 export function ContactPage() {
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [allExpanded, setAllExpanded] = useState(false);
-  const faqSectionRef = useRef<HTMLDivElement | null>(null);
+  const { status: copyStatus, copy } = useCopyToClipboard();
+  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(CLUB_INFO.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 1800);
-    } catch {
-      // clipboard unsupported
-    }
-  };
+  const allExpanded = CONTACT_FAQS.length > 0 && openIds.size === CONTACT_FAQS.length;
 
   const toggleAllFaqs = () => {
-    const next = !allExpanded;
-    setAllExpanded(next);
-    const items = faqSectionRef.current?.querySelectorAll<HTMLDetailsElement>('details');
-    items?.forEach((d) => {
-      d.open = next;
+    setOpenIds(allExpanded ? new Set() : new Set(CONTACT_FAQS.map((faq) => faq.id)));
+  };
+
+  const handleFaqToggle = (id: string, isOpen: boolean) => {
+    setOpenIds((prev) => {
+      if (prev.has(id) === isOpen) return prev;
+      const next = new Set(prev);
+      if (isOpen) next.add(id);
+      else next.delete(id);
+      return next;
     });
   };
+
+  const copyLabel =
+    copyStatus === 'copied'
+      ? 'Copied'
+      : copyStatus === 'failed'
+        ? 'Copy failed'
+        : 'Copy';
 
   return (
     <>
@@ -81,10 +85,27 @@ export function ContactPage() {
               </strong>
               <p className="pillar-desc">Direct student coordinator &amp; club inbox.</p>
               <div className="channel-actions">
-                <button type="button" className="btn btn-ghost btn-sm" onClick={handleCopyEmail}>
-                  {copiedEmail ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-                  <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => void copy(CLUB_INFO.email)}
+                >
+                  {copyStatus === 'copied' ? (
+                    <Check size={14} aria-hidden="true" />
+                  ) : copyStatus === 'failed' ? (
+                    <AlertCircle size={14} aria-hidden="true" />
+                  ) : (
+                    <Copy size={14} aria-hidden="true" />
+                  )}
+                  <span>{copyLabel}</span>
                 </button>
+                <span className="visually-hidden" aria-live="polite">
+                  {copyStatus === 'copied'
+                    ? 'Email address copied to clipboard.'
+                    : copyStatus === 'failed'
+                      ? 'Failed to copy email address.'
+                      : ''}
+                </span>
                 <a href={`mailto:${CLUB_INFO.email}`} className="btn btn-primary btn-sm">
                   Send Email
                 </a>
@@ -226,7 +247,7 @@ export function ContactPage() {
         style={{ borderTop: '1px solid var(--line)', background: 'var(--surface-2)' }}
         aria-labelledby="faq-heading"
       >
-        <div className="container" ref={faqSectionRef}>
+        <div className="container">
           <div className="section-header">
             <span className="section-index">02</span>
             <h2 id="faq-heading" className="section-title">
@@ -246,7 +267,12 @@ export function ContactPage() {
 
           <div className="accordion-list">
             {CONTACT_FAQS.map((faq) => (
-              <details key={faq.id} className="cyber-details">
+              <details
+                key={faq.id}
+                className="cyber-details"
+                open={openIds.has(faq.id)}
+                onToggle={(e) => handleFaqToggle(faq.id, e.currentTarget.open)}
+              >
                 <summary className="cyber-summary">{faq.question}</summary>
                 <div className="cyber-details-body">
                   <p>{faq.answer}</p>

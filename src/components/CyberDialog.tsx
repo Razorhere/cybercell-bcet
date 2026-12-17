@@ -12,7 +12,12 @@ interface CyberDialogProps {
 
 export function CyberDialog({ open, onClose, title, eyebrow, children }: CyberDialogProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const onCloseRef = useRef(onClose);
   const titleId = useId();
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -31,7 +36,7 @@ export function CyberDialog({ open, onClose, title, eyebrow, children }: CyberDi
 
     const handleClose = () => {
       dialog.returnValue = '';
-      onClose();
+      onCloseRef.current();
     };
 
     dialog.addEventListener('close', handleClose);
@@ -62,7 +67,7 @@ export function CyberDialog({ open, onClose, title, eyebrow, children }: CyberDi
       dialog.removeEventListener('close', handleClose);
       cleanupFallback?.();
     };
-  }, [onClose]);
+  }, []);
 
   return (
     <dialog
@@ -74,9 +79,9 @@ export function CyberDialog({ open, onClose, title, eyebrow, children }: CyberDi
       <div className="dialog-head">
         <div>
           {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
-          <h1 id={titleId} className="dialog-title">
+          <h2 id={titleId} className="dialog-title">
             {title}
-          </h1>
+          </h2>
         </div>
         <button
           type="button"

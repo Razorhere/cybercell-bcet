@@ -8,7 +8,13 @@ import {
   MILESTONES,
   type CoreValue,
 } from '../data/about';
+import { CLUB_INFO, HERO_STATS } from '../data/club';
 import { WaveCanvas } from '../components/WaveCanvas';
+
+function getMilestoneYear(date: string): number {
+  const match = date.match(/\b(\d{4})\b/);
+  return match ? Number(match[1]) : 0;
+}
 
 function ValueIcon({ icon }: { icon: CoreValue['icon'] }) {
   if (icon === 'target') return <Target size={18} aria-hidden="true" />;
@@ -21,18 +27,16 @@ export function AboutPage() {
   const [eraFilter, setEraFilter] = useState<'all' | 'early' | 'recent'>('all');
 
   const filteredMilestones = MILESTONES.filter((m) => {
-    if (eraFilter === 'early') {
-      return (
-        m.date.startsWith('2021') || m.date.startsWith('2022') || m.date.startsWith('2024')
-      );
-    }
-    if (eraFilter === 'recent') {
-      return (
-        m.date.startsWith('2025') || m.date.startsWith('2026') || m.date.startsWith('2027')
-      );
-    }
+    const year = getMilestoneYear(m.date);
+    if (eraFilter === 'early') return year > 0 && year <= 2024;
+    if (eraFilter === 'recent') return year >= 2025;
     return true;
   });
+
+  const bannerStats = HERO_STATS.map((stat) => ({
+    label: stat.label,
+    value: stat.label === 'Founded' ? String(CLUB_INFO.foundedYear) : stat.value,
+  }));
 
   return (
     <>
@@ -44,18 +48,12 @@ export function AboutPage() {
           <p className="page-banner-subtitle">{ABOUT_COPY.heroSubtitle}</p>
 
           <div className="hairline-stats" style={{ marginTop: '2rem', maxWidth: '640px' }}>
-            <div className="hairline-stat">
-              <span className="hairline-stat-val">2021</span>
-              <span className="hairline-stat-label">Founded</span>
-            </div>
-            <div className="hairline-stat">
-              <span className="hairline-stat-val">50+</span>
-              <span className="hairline-stat-label">Members</span>
-            </div>
-            <div className="hairline-stat">
-              <span className="hairline-stat-val">70+</span>
-              <span className="hairline-stat-label">Events</span>
-            </div>
+            {bannerStats.map((stat) => (
+              <div key={stat.label} className="hairline-stat">
+                <span className="hairline-stat-val">{stat.value}</span>
+                <span className="hairline-stat-label">{stat.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -87,7 +85,7 @@ export function AboutPage() {
                     aria-pressed={eraFilter === 'all'}
                     onClick={() => setEraFilter('all')}
                   >
-                    All (14)
+                    All ({MILESTONES.length})
                   </button>
                   <button
                     type="button"
