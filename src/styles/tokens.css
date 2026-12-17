@@ -1,0 +1,128 @@
+:root {
+  color-scheme: light dark;
+
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Default Dark Editorial Terminal Theme */
+  --bg: #0b0b0d;
+  --bg-rgb: 11, 11, 13;
+  --surface: #131317;
+  --surface-2: #0a0a0d;
+  --surface-3: #1b1b21;
+  --card-a: #16161b;
+  --card-b: #0e0e12;
+  --glass-bg: rgba(16, 16, 21, 0.72);
+  --glass-rim: rgba(255, 255, 255, 0.14);
+
+  --line: #26262d;
+  --line-strong: #373742;
+
+  --text: #e9e6e3;
+  --text-hi: #ffffff;
+  --text-2: #b9b6be;
+  --muted: #8e8b95;
+  --text-faint: #67646f;
+
+  /* CyberCell BCET Ice Cyan + Warm Coral + Terminal Mint */
+  --cool: #6fc9d8;
+  --cool-rgb: 111, 201, 216;
+  --cool-soft: rgba(111, 201, 216, 0.12);
+  --warm: #e08a6d;
+  --warm-rgb: 224, 138, 109;
+  --warm-soft: rgba(224, 138, 109, 0.12);
+  --ok: #7cffb2;
+  --ok-soft: rgba(124, 255, 178, 0.11);
+  --danger: #ff7a7a;
+
+  --wave-ink: rgba(233, 230, 227, 0.08);
+  --wave-cool: rgba(111, 201, 216, 0.16);
+  --wave-warm: rgba(224, 138, 109, 0.1);
+  --dot-pattern: rgba(233, 230, 227, 0.075);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
+  --shadow-elevated: 0 28px 60px -20px rgba(0, 0, 0, 0.8);
+
+  --container-max: 1180px;
+  --nav-height: 70px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  --bg: #f5f3ef;
+  --bg-rgb: 245, 243, 239;
+  --surface: #ffffff;
+  --surface-2: #eeebe6;
+  --surface-3: #e5e0d8;
+  --card-a: #ffffff;
+  --card-b: #f7f5f1;
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-rim: rgba(23, 22, 26, 0.12);
+
+  --line: #d9d4cd;
+  --line-strong: #bdb5aa;
+
+  --text: #17161a;
+  --text-hi: #000000;
+  --text-2: #3b3941;
+  --muted: #5c5961;
+  --text-faint: #75717a;
+
+  --cool: #0f6673;
+  --cool-rgb: 15, 102, 115;
+  --cool-soft: rgba(15, 102, 115, 0.1);
+  --warm: #a4441e;
+  --warm-rgb: 164, 68, 30;
+  --warm-soft: rgba(164, 68, 30, 0.1);
+  --ok: #0e6b35;
+  --ok-soft: rgba(14, 107, 53, 0.1);
+  --danger: #b42318;
+
+  --wave-ink: rgba(23, 22, 26, 0.08);
+  --wave-cool: rgba(15, 102, 115, 0.16);
+  --wave-warm: rgba(164, 68, 30, 0.11);
+  --dot-pattern: rgba(23, 22, 26, 0.08);
+
+  --shadow-card: 0 14px 32px -16px rgba(23, 22, 26, 0.14);
+  --shadow-elevated: 0 24px 48px -18px rgba(23, 22, 26, 0.2);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:has(> head > meta[name='color-scheme'][content='light dark']) {
+    --bg: #f5f3ef;
+    --bg-rgb: 245, 243, 239;
+    --surface: #ffffff;
+    --surface-2: #eeebe6;
+    --surface-3: #e5e0d8;
+    --card-a: #ffffff;
+    --card-b: #f7f5f1;
+    --glass-bg: rgba(255, 255, 255, 0.78);
+    --glass-rim: rgba(23, 22, 26, 0.12);
+    --line: #d9d4cd;
+    --line-strong: #bdb5aa;
+    --text: #17161a;
+    --text-hi: #000000;
+    --text-2: #3b3941;
+    --muted: #5c5961;
+    --text-faint: #75717a;
+    --cool: #0f6673;
+    --cool-rgb: 15, 102, 115;
+    --cool-soft: rgba(15, 102, 115, 0.1);
+    --warm: #a4441e;
+    --warm-rgb: 164, 68, 30;
+    --warm-soft: rgba(164, 68, 30, 0.1);
+    --ok: #0e6b35;
+    --ok-soft: rgba(14, 107, 53, 0.1);
+    --danger: #b42318;
+    --wave-ink: rgba(23, 22, 26, 0.08);
+    --wave-cool: rgba(15, 102, 115, 0.16);
+    --wave-warm: rgba(164, 68, 30, 0.11);
+    --dot-pattern: rgba(23, 22, 26, 0.08);
+    --shadow-card: 0 14px 32px -16px rgba(23, 22, 26, 0.14);
+    --shadow-elevated: 0 24px 48px -18px rgba(23, 22, 26, 0.2);
+  }
+}

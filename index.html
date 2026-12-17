@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var scheme = "dark";
+        try {
+          var stored = localStorage.getItem("cybercell-color-scheme");
+          if (stored === "light" || stored === "dark") {
+            scheme = stored;
+          }
+        } catch (e) {}
+        if (meta) meta.setAttribute("content", scheme);
+      })();
+    </script>
+    <title>CyberCell BCET — Official Cybersecurity Club</title>
+    <meta
+      name="description"
+      content="Official website of CyberCell BCET - Empowering future cybersecurity professionals through innovation, learning, and collaboration."
+    />
+    <meta
+      name="google-site-verification"
+      content="Wezc36o3KD24mfnooJGTSrFW1nY7hPy_MFjlEWEnyTY"
+    />
+    <link rel="icon" type="image/jpeg" href="/images/cybercell-bcet-logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
