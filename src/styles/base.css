@@ -201,18 +201,6 @@ a.eyebrow:hover {
   }
 }
 
-.section-index {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--cool);
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--radius-sm);
-  flex-shrink: 0;
-}
-
 .section-title {
   font-size: clamp(1.65rem, 3vw, 2.35rem);
 }

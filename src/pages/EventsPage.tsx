@@ -30,7 +30,7 @@ export function EventsPage() {
       <section className="page-banner">
         <WaveCanvas density={11} />
         <div className="container page-banner-inner">
-          <span className="eyebrow">// 02 · workshops, bootcamps &amp; cyberverse</span>
+          <span className="eyebrow">// workshops, bootcamps &amp; cyberverse</span>
           <h1 className="page-banner-title">Events &amp; Activities</h1>
           <p className="page-banner-subtitle">
             Join us for exciting cybersecurity events, workshops, and competitions throughout the

@@ -78,7 +78,7 @@ export function TeamPage() {
       <section className="page-banner">
         <WaveCanvas density={11} />
         <div className="container page-banner-inner">
-          <span className="eyebrow">// 03 · student leadership &amp; contributors</span>
+          <span className="eyebrow">// student leadership &amp; contributors</span>
           <h1 className="page-banner-title">Our Team</h1>
           <p className="page-banner-subtitle">
             Meet the passionate individuals driving CyberCell BCET forward with innovation and
@@ -92,7 +92,6 @@ export function TeamPage() {
         <div className="container" style={{ display: 'grid', gap: '3rem' }}>
           <div>
             <div className="section-header">
-              <span className="section-index">01</span>
               <h2 className="section-title">Leadership Team</h2>
               <span className="section-rule" aria-hidden="true" />
             </div>
@@ -105,7 +104,6 @@ export function TeamPage() {
 
           <div>
             <div className="section-header">
-              <span className="section-index">02</span>
               <h2 className="section-title">Social Media Handlers</h2>
               <span className="section-rule" aria-hidden="true" />
             </div>
@@ -118,7 +116,6 @@ export function TeamPage() {
 
           <div>
             <div className="section-header">
-              <span className="section-index">03</span>
               <h2 className="section-title">Founders &amp; Faculty Advisors</h2>
               <span className="section-rule" aria-hidden="true" />
             </div>
@@ -143,7 +140,6 @@ export function TeamPage() {
       >
         <div className="container">
           <div className="section-header">
-            <span className="section-index">04</span>
             <h2 className="section-title">Core Team Members</h2>
             <span className="section-rule" aria-hidden="true" />
           </div>

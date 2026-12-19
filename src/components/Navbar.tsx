@@ -68,7 +68,6 @@ export function Navbar() {
                   className="nav-link"
                   aria-current={isRouteActive(location.pathname, item.to) ? 'page' : undefined}
                 >
-                  <span className="nav-code">{item.code}</span>
                   <span>{item.label}</span>
                 </NavLink>
               </li>
@@ -126,7 +125,6 @@ export function Navbar() {
                   aria-current={isRouteActive(location.pathname, item.to) ? 'page' : undefined}
                 >
                   <span>{item.label}</span>
-                  <span className="nav-code">{item.code}</span>
                 </Link>
               </li>
             ))}

@@ -127,7 +127,6 @@ export function HomePage() {
       <section id="about" className="section" aria-labelledby="home-about-heading">
         <div className="container">
           <div className="section-header">
-            <span className="section-index">01</span>
             <h2 id="home-about-heading" className="section-title">
               About CyberCell BCET
             </h2>
@@ -160,9 +159,7 @@ export function HomePage() {
                   <div className="icon-well">
                     <FeatureIcon icon={feat.icon} />
                   </div>
-                  <span className="tag-pill">
-                    {feat.index} · {feat.tag}
-                  </span>
+                  <span className="tag-pill">{feat.tag}</span>
                 </div>
                 <h3 className="pillar-title">{feat.title}</h3>
                 <p className="pillar-desc">{feat.description}</p>
@@ -181,7 +178,6 @@ export function HomePage() {
       >
         <div className="container">
           <div className="section-header">
-            <span className="section-index">02</span>
             <h2 id="home-events-heading" className="section-title">
               Events &amp; Activities
             </h2>
@@ -227,7 +223,6 @@ export function HomePage() {
       <section id="team" className="section" aria-labelledby="home-team-heading">
         <div className="container">
           <div className="section-header">
-            <span className="section-index">03</span>
             <h2 id="home-team-heading" className="section-title">
               Minds Behind the Club
             </h2>
@@ -306,7 +301,6 @@ export function HomePage() {
       >
         <div className="container">
           <div className="section-header">
-            <span className="section-index">04</span>
             <h2 id="home-contact-heading" className="section-title">
               Get In Touch
             </h2>

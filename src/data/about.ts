@@ -7,7 +7,6 @@ export interface Milestone {
 }
 
 export interface CoreValue {
-  index: string;
   title: string;
   description: string;
   icon: 'target' | 'rocket' | 'handshake' | 'globe';
@@ -147,28 +146,24 @@ export const MILESTONES: Milestone[] = [
 
 export const CORE_VALUES: CoreValue[] = [
   {
-    index: '01',
     title: 'Excellence',
     description:
       'We hold ourselves to high technical and ethical standards across every workshop, CTF lab, and student initiative.',
     icon: 'target',
   },
   {
-    index: '02',
     title: 'Innovation',
     description:
       'We encourage building custom security tools, exploring emerging threat vectors, and shipping practical open-source solutions.',
     icon: 'rocket',
   },
   {
-    index: '03',
     title: 'Collaboration',
     description:
       'Defense is a team sport. Peer code reviews, shared writeups, and cross-batch teamwork sit at the center of our culture.',
     icon: 'handshake',
   },
   {
-    index: '04',
     title: 'Inclusivity',
     description:
       'Open to students from every academic year and department—no prior security background is required to start learning with us.',

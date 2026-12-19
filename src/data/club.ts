@@ -1,7 +1,6 @@
 export interface NavLinkItem {
   label: string;
   to: string;
-  code: string;
 }
 
 export interface SocialLinkItem {
@@ -18,7 +17,6 @@ export interface StatMetric {
 }
 
 export interface PillarFeature {
-  index: string;
   id: string;
   title: string;
   description: string;
@@ -52,12 +50,12 @@ export const CLUB_INFO = {
 } as const;
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { label: 'Home', to: '/', code: '00' },
-  { label: 'About', to: '/about', code: '01' },
-  { label: 'Events', to: '/events', code: '02' },
-  { label: 'Team', to: '/team', code: '03' },
-  { label: 'Alumni', to: '/alumni', code: '04' },
-  { label: 'Contact', to: '/contact', code: '05' },
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Events', to: '/events' },
+  { label: 'Team', to: '/team' },
+  { label: 'Alumni', to: '/alumni' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export const HERO_STATS: StatMetric[] = [
@@ -95,7 +93,6 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
 
 export const HOME_FEATURES: PillarFeature[] = [
   {
-    index: '01',
     id: 'security-research',
     title: 'Security Research',
     description: 'Conducting cutting-edge research in cybersecurity domains',
@@ -103,7 +100,6 @@ export const HOME_FEATURES: PillarFeature[] = [
     icon: 'shield',
   },
   {
-    index: '02',
     id: 'skill-development',
     title: 'Skill Development',
     description: 'Workshops and training sessions on latest security tools',
@@ -111,7 +107,6 @@ export const HOME_FEATURES: PillarFeature[] = [
     icon: 'target',
   },
   {
-    index: '03',
     id: 'ctf-competitions',
     title: 'CTF Competitions',
     description: 'Participating in national and international CTF challenges',
@@ -119,7 +114,6 @@ export const HOME_FEATURES: PillarFeature[] = [
     icon: 'trophy',
   },
   {
-    index: '04',
     id: 'industry-connect',
     title: 'Industry Connect',
     description: 'Networking with security professionals and industry experts',
@@ -127,7 +121,6 @@ export const HOME_FEATURES: PillarFeature[] = [
     icon: 'handshake',
   },
   {
-    index: '05',
     id: 'knowledge-sharing',
     title: 'Knowledge Sharing',
     description: 'Regular seminars and knowledge sharing sessions',
@@ -135,7 +128,6 @@ export const HOME_FEATURES: PillarFeature[] = [
     icon: 'book',
   },
   {
-    index: '06',
     id: 'innovation-hub',
     title: 'Innovation Hub',
     description: 'Developing innovative security solutions and tools',

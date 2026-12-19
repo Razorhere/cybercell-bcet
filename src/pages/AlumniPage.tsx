@@ -37,7 +37,7 @@ export function AlumniPage() {
       <section className="page-banner">
         <WaveCanvas density={11} />
         <div className="container page-banner-inner">
-          <span className="eyebrow">// 04 · graduate network · 2022–2026</span>
+          <span className="eyebrow">// graduate network · 2022–2026</span>
           <h1 className="page-banner-title">Our Alumni</h1>
           <p className="page-banner-subtitle">
             Celebrating our graduated coordinators, founders, and club leaders from Batches
@@ -97,7 +97,6 @@ export function AlumniPage() {
             {visibleBatches.map((batch) => (
               <div key={batch.year}>
                 <div className="section-header">
-                  <span className="section-index">{batch.year}</span>
                   <h2 className="section-title">{batch.label}</h2>
                   <span className="section-rule" aria-hidden="true" />
                   <span className="tag-pill">{batch.members.length} alumni</span>

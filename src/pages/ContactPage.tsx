@@ -38,7 +38,7 @@ export function ContactPage() {
       <section className="page-banner">
         <WaveCanvas density={13} />
         <div className="container page-banner-inner">
-          <span className="eyebrow">// 05 · channels, lab hours &amp; intake</span>
+          <span className="eyebrow">// channels, lab hours &amp; intake</span>
           <h1 className="page-banner-title">Get In Touch</h1>
           <p className="page-banner-subtitle">
             Ready to join our cybersecurity community? We&apos;d love to hear from you!
@@ -50,7 +50,6 @@ export function ContactPage() {
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <span className="section-index">01</span>
             <h2 className="section-title">Ways to Reach Us</h2>
             <span className="section-rule" aria-hidden="true" />
           </div>
@@ -249,7 +248,6 @@ export function ContactPage() {
       >
         <div className="container">
           <div className="section-header">
-            <span className="section-index">02</span>
             <h2 id="faq-heading" className="section-title">
               Frequently Asked Questions
             </h2>

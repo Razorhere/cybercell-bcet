@@ -25,19 +25,19 @@ export const RESOURCE_TOPICS: Record<ResourceTopic['id'], ResourceTopic> = {
         title: 'BCET CTF Lab Onboarding',
         detail:
           'Configure Linux tools, isolated browser profiles, SSH keys, and VPN access safely before your first lab session.',
-        meta: 'Track 01 · Fundamentals',
+        meta: 'Fundamentals',
       },
       {
         title: 'Git & GitHub Contribution Standard',
         detail:
           'Branching, clean commit messages, pull requests, and Hacktoberfest open-source workflow from our annual GitHub workshops.',
-        meta: 'Track 02 · Engineering',
+        meta: 'Engineering',
       },
       {
         title: 'Responsible Testing & Campus Scope Rules',
         detail:
           'Authorized targets only: practice labs, CTFs, and local VMs. Never scan or test campus or external assets without explicit written permission.',
-        meta: 'Track 03 · Ethics',
+        meta: 'Ethics',
       },
     ],
   },
@@ -109,22 +109,22 @@ export const RESOURCE_TOPICS: Record<ResourceTopic['id'], ResourceTopic> = {
       'A zero-prerequisite 4-stage progression used across CyberCell BCET mentorship cohorts.',
     items: [
       {
-        title: 'Stage 01 · Linux, Git & Networking Basics',
+        title: 'Linux, Git & Networking Basics',
         detail: 'Shell mastery, HTTP/TCP-IP foundations, DNS, and collaborative GitHub workflows.',
         meta: 'Weeks 1–3',
       },
       {
-        title: 'Stage 02 · Web Engineering & Security Mindset',
+        title: 'Web Engineering & Security Mindset',
         detail: 'HTML/CSS/JS, how browsers talk to backends, authentication, and common OWASP flaws.',
         meta: 'Weeks 4–6',
       },
       {
-        title: 'Stage 03 · CTF Tracks (Web, Forensics, Crypto, OSINT)',
+        title: 'CTF Tracks (Web, Forensics, Crypto, OSINT)',
         detail: 'Team-based problem solving in CyberCell labs and national online competitions.',
         meta: 'Weeks 7–10',
       },
       {
-        title: 'Stage 04 · Research, Tooling & Mentorship',
+        title: 'Research, Tooling & Mentorship',
         detail: 'Build security utilities, write technical breakdowns, and mentor the incoming batch.',
         meta: 'Ongoing',
       },

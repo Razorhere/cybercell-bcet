@@ -129,15 +129,6 @@
   transform: scaleX(1);
 }
 
-.nav-code {
-  color: var(--text-faint);
-  font-size: 0.7rem;
-}
-
-.nav-link[aria-current='page'] .nav-code {
-  color: var(--cool);
-}
-
 .header-actions {
   display: flex;
   align-items: center;

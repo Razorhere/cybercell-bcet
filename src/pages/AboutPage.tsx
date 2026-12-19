@@ -9,6 +9,7 @@ import {
   type CoreValue,
 } from '../data/about';
 import { CLUB_INFO, HERO_STATS } from '../data/club';
+import { MilestoneTimeline, type EraFilter } from '../components/MilestoneTimeline';
 import { WaveCanvas } from '../components/WaveCanvas';
 
 function getMilestoneYear(date: string): number {
@@ -24,7 +25,7 @@ function ValueIcon({ icon }: { icon: CoreValue['icon'] }) {
 }
 
 export function AboutPage() {
-  const [eraFilter, setEraFilter] = useState<'all' | 'early' | 'recent'>('all');
+  const [eraFilter, setEraFilter] = useState<EraFilter>('all');
 
   const filteredMilestones = MILESTONES.filter((m) => {
     const year = getMilestoneYear(m.date);
@@ -43,7 +44,7 @@ export function AboutPage() {
       <section className="page-banner">
         <WaveCanvas density={11} />
         <div className="container page-banner-inner">
-          <span className="eyebrow">// 01 · cybercell_bcet history</span>
+          <span className="eyebrow">// cybercell_bcet history</span>
           <h1 className="page-banner-title">{ABOUT_COPY.heroTitle}</h1>
           <p className="page-banner-subtitle">{ABOUT_COPY.heroSubtitle}</p>
 
@@ -61,76 +62,24 @@ export function AboutPage() {
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <span className="section-index">01</span>
             <h2 className="section-title">How It All Began</h2>
             <span className="section-rule" aria-hidden="true" />
           </div>
 
-          <div className="contact-layout">
-            <div style={{ display: 'grid', gap: '1rem' }}>
-              {ABOUT_COPY.storyParagraphs.map((para) => (
-                <p key={para} style={{ color: 'var(--text-2)', fontSize: '1.02rem' }}>
-                  {para}
-                </p>
-              ))}
-            </div>
-
-            <div>
-              <div className="filter-bar" style={{ marginBottom: '1.15rem' }}>
-                <span className="eyebrow">// milestone log ({filteredMilestones.length})</span>
-                <div className="filter-tabs" role="group" aria-label="Filter milestones by era">
-                  <button
-                    type="button"
-                    className="filter-tab"
-                    aria-pressed={eraFilter === 'all'}
-                    onClick={() => setEraFilter('all')}
-                  >
-                    All ({MILESTONES.length})
-                  </button>
-                  <button
-                    type="button"
-                    className="filter-tab"
-                    aria-pressed={eraFilter === 'early'}
-                    onClick={() => setEraFilter('early')}
-                  >
-                    2021–2024
-                  </button>
-                  <button
-                    type="button"
-                    className="filter-tab"
-                    aria-pressed={eraFilter === 'recent'}
-                    onClick={() => setEraFilter('recent')}
-                  >
-                    2025–2027
-                  </button>
-                </div>
-              </div>
-
-              <div className="timeline-track">
-                {filteredMilestones.map((m) => (
-                  <article
-                    key={m.id}
-                    className={`timeline-item ${m.upcoming ? 'is-upcoming' : ''}`}
-                  >
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        gap: '0.5rem',
-                        flexWrap: 'wrap',
-                        marginBottom: '0.35rem',
-                      }}
-                    >
-                      <span className="eyebrow">{m.date}</span>
-                      {m.upcoming ? <span className="status-pill is-live">Upcoming</span> : null}
-                    </div>
-                    <h3 style={{ fontSize: '1.08rem', marginBottom: '0.3rem' }}>{m.title}</h3>
-                    <p className="pillar-desc">{m.description}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
+          <div className="story-intro-grid">
+            {ABOUT_COPY.storyParagraphs.map((para) => (
+              <p key={para} className="story-intro-card">
+                {para}
+              </p>
+            ))}
           </div>
+
+          <MilestoneTimeline
+            milestones={filteredMilestones}
+            eraFilter={eraFilter}
+            onEraChange={setEraFilter}
+            totalCount={MILESTONES.length}
+          />
         </div>
       </section>
 
@@ -140,7 +89,6 @@ export function AboutPage() {
       >
         <div className="container">
           <div className="section-header">
-            <span className="section-index">02</span>
             <h2 className="section-title">Mission &amp; Vision</h2>
             <span className="section-rule" aria-hidden="true" />
           </div>
@@ -201,7 +149,6 @@ export function AboutPage() {
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <span className="section-index">03</span>
             <h2 className="section-title">Our Core Values</h2>
             <span className="section-rule" aria-hidden="true" />
           </div>
@@ -213,7 +160,6 @@ export function AboutPage() {
                   <div className="icon-well">
                     <ValueIcon icon={val.icon} />
                   </div>
-                  <span className="tag-pill">{val.index}</span>
                 </div>
                 <h3 className="pillar-title">{val.title}</h3>
                 <p className="pillar-desc">{val.description}</p>
@@ -229,7 +175,6 @@ export function AboutPage() {
       >
         <div className="container">
           <div className="section-header">
-            <span className="section-index">04</span>
             <h2 className="section-title">Our Leadership Philosophy</h2>
             <span className="section-rule" aria-hidden="true" />
           </div>
